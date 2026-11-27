@@ -6,7 +6,7 @@ summary: If planning an exit, here is how I am about to build a 5-year exit stra
 
 Dear reader,
 
-A few days ago, I met with a lady who’s the founder of a healthcare equipment business. She wants a 5-year exit strategy so that she can fund her retirement. She worked as a healthcare professional for more than 20 years. About two years ago, she launched her own business after more than 10 years of research. Now, she thinks about her retirement in the next 5 years.
+A few days ago, I met with a lady who’s the founder of a healthcare equipment business. She wants a 5-year exit strategy so that she can fund her retirement. She worked as a healthcare professional for more than 20 years. About a year ago, she launched her own business after more than 10 years of research. Now, she thinks about her retirement in the next 5 years.
 
 But to be able to do this, she would like to grow her business and sell it. She helped a lot of people during her past 20 years of work. She feels that it is time for her to get something back. That’s not her being greedy, though, as she told me.
 
