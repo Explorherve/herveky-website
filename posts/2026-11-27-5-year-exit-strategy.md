@@ -42,11 +42,11 @@ A successful business plan should tell her 3 main things:
 
 Then once we establish the business plan, we’ll then see 3 main things that will inform the exit strategy:
 
-how much she can sell the business for,
+(1) how much she can sell the business for,
 
-who she can sell it to and
+(2) who she can sell it to and
 
-how much money the business has left in the bank account after the revenue and the costs.
+(3) how much money the business has left in the bank account after the revenue and the costs.
 
 ## Aligning the business plan with her retirement objective
 
