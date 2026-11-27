@@ -12,6 +12,7 @@ summary: One line shown under the title on the letters list.
 ---
 
 Your first paragraph. A blank line starts a new paragraph.
+Lines written one under another (no blank line) stay on separate lines with no gap, e.g. for a list.
 
 ## A subheading
 

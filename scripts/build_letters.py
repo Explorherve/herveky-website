@@ -50,7 +50,7 @@ def render(body):
             quote = " ".join(l.lstrip("> ").strip() for l in block.splitlines())
             out.append(f"<blockquote>{inline(quote)}</blockquote>")
         else:
-            out.append(f"<p>{inline(' '.join(block.splitlines()))}</p>")
+            out.append(f"<p>{'<br>'.join(inline(l.strip()) for l in block.splitlines())}</p>")
     return "\n".join("    " + line for line in out)
 
 
