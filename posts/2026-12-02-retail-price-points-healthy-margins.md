@@ -46,3 +46,5 @@ So with my above explanation, we have all the points to focus on.
 First, determine your target margins that can absorb shocks. Can you live with 50%, 30% or what? What are your underlying costs?
 
 Second, to remain competitive you can either keep yourself in the range of the competition and put a ceiling on yourself. Or differentiate yourself enough that people don't compare you to someone.
+
+Now, over to you to see if you have the right pricing by using my calculator: [https://herveky.com/pricingcalculator/](https://herveky.com/pricingcalculator/)
