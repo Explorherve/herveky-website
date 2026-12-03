@@ -47,4 +47,4 @@ First, determine your target margins that can absorb shocks. Can you live with 5
 
 Second, to remain competitive you can either keep yourself in the range of the competition and put a ceiling on yourself. Or differentiate yourself enough that people don't compare you to someone.
 
-Now, over to you to see if you have the right pricing by using my calculator: [https://herveky.com/pricingcalculator/](https://herveky.com/pricingcalculator/)
+Now, over to you to see if you have the right pricing by knowing the profit you make on every unit by using [my calculator](https://herveky.com/pricingcalculator/).
