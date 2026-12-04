@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Posts · Hervé Ky</title>
+  <meta name="description" content="Short, practical writing on fundraising, financial models and running a company, by Hervé Ky.">
+  <link rel="canonical" href="https://herveky.com/posts/">
+  <link rel="alternate" type="application/rss+xml" title="Hervé Ky letters" href="/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hervé Ky">
+  <meta property="og:title" content="Posts · Hervé Ky">
+  <meta property="og:description" content="Short, practical writing on fundraising, financial models and running a company.">
+  <meta property="og:url" content="https://herveky.com/posts/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C8922A;
+      --gold-light: #E8B84B;
+      --gold-pale: #F5E6C8;
+      --ink: #1A1714;
+      --ink-soft: #3D3730;
+      --stone: #8C8480;
+      --cream: #FAF8F4;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    .posts { flex: 1; }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 11rem 4rem 5rem;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute;
+      top: -25%; right: -8%;
+      width: 50vw; height: 50vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,146,42,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-block; font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.5rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--gold);
+    }
+    .page-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+      font-weight: 300; line-height: 1.08; letter-spacing: -0.01em;
+      color: var(--ink); margin-bottom: 1.5rem; max-width: 16ch;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--gold); }
+    .page-hero .lede {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 300; font-style: italic;
+      color: var(--stone); max-width: 620px; line-height: 1.5; margin-bottom: 2.5rem;
+    }
+
+    
+
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 300; line-height: 1.1; margin-bottom: .5rem; }
+    .page-lede { font-size: 1rem; color: var(--ink-soft); margin-bottom: 1.5rem; }
+    .month-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+    .month-nav a { font-size: .8rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); }
+    .month-group { border-top: 1px solid rgba(200,146,42,0.25); padding: .4rem 0; }
+    .month-group:last-of-type { border-bottom: 1px solid rgba(200,146,42,0.25); }
+    .month { list-style: none; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--ink); padding: .6rem 0; display: flex; align-items: baseline; gap: 1rem; }
+    .month::-webkit-details-marker { display: none; }
+    .month::after { content: '+'; margin-left: auto; font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--gold); }
+    .month-group[open] > .month::after { content: '−'; }
+    .month-count { font-family: 'DM Sans', sans-serif; font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+    .month-group > .lpost:last-child { margin-bottom: .8rem; }
+    .lpost { }
+    .lpost summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: baseline; padding: .8rem 0; }
+    .lpost summary::-webkit-details-marker { display: none; }
+    .lpost .post-meta { font-size: .62rem; margin: 0; white-space: nowrap; }
+    .lpost-hook { font-size: .92rem; font-weight: 400; line-height: 1.45; color: var(--ink); }
+    .lpost summary:hover .lpost-hook, .lpost[open] .lpost-hook { color: var(--gold); }
+    .lpost-body { padding: .2rem 0 .8rem 5.5rem; color: var(--ink-soft); font-size: .9rem; }
+    .lpost-body p { margin-bottom: .7rem; }
+    .lpost-body ul { margin: 0 0 1rem 1.25rem; }
+    .lpost-body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); word-break: break-all; }
+    /* POST LIST */
+    .posts { padding: 3rem 4rem 5rem; }
+    .posts .inner { max-width: 820px; }
+    .post { display: block; padding: 2rem 0; border-top: 1px solid rgba(200,146,42,0.18); text-decoration: none; color: inherit; }
+    .post:last-child { border-bottom: 1px solid rgba(200,146,42,0.18); }
+    .post-meta { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .post-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 400; line-height: 1.25; color: var(--ink); margin-bottom: 0.5rem; transition: color 0.2s; }
+    a.post:hover .post-title { color: var(--gold); }
+    .post-summary { font-size: 0.95rem; font-weight: 300; color: var(--stone); line-height: 1.7; }
+/* FOOTER (matches index page) */
+    footer {
+      width: 100%; padding: 1.5rem 4rem 4rem;
+      font-size: .85rem; color: #2F3F37;
+    }
+    footer .footer-inner { max-width: 820px; border-top: 1px solid #DED5C4; padding-top: 1.5rem; }
+    footer p { margin: 0; }
+    footer .contact { margin: 0 0 .8rem; }
+    footer .contact a { color: #253931; text-decoration: none; border-bottom: 1px solid #B68C4B; transition: border-color .15s ease; }
+    footer .contact a:hover { border-color: #253931; }
+
+
+    /* SUBSCRIBE BANNER */
+    .sub-banner {
+      padding: 1.75rem 2rem; margin: 2.5rem 0 0;
+      background: var(--white); border: 1px solid rgba(200,146,42,0.3); border-left: 4px solid var(--gold);
+    }
+    .sub-banner-title { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin-bottom: 0.4rem; }
+    .sub-banner .sub-banner-text { font-size: 0.95rem; font-weight: 400; color: var(--ink-soft); line-height: 1.6; margin: 0 0 1.25rem; }
+    .sub-form { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .sub-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .sub-form input[type="text"], .sub-form input[type="email"] {
+      flex: 1 1 180px; min-width: 0; padding: 0.8rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--ink);
+      background: var(--cream); border: 1px solid rgba(200,146,42,0.5); border-radius: 0;
+    }
+    .sub-form input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+    .sub-form input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .sub-form button {
+      flex: 0 0 auto; padding: 0.8rem 1.6rem; cursor: pointer;
+      background: var(--gold-light); color: var(--ink); border: 1px solid var(--gold); border-radius: 0;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .sub-form button:hover { background: var(--gold-pale); }
+    .sub-form button:disabled { opacity: 0.6; cursor: default; }
+    .sub-botcheck { display: none; }
+    .sub-message { font-size: 0.95rem; color: var(--ink); margin-top: 0.9rem; min-height: 1.4em; }
+    @media (max-width: 700px) {
+      .sub-banner { padding: 1.5rem 1.25rem; }
+      .sub-form button { width: 100%; }
+    }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    
+    /* RESPONSIVE */
+    @media (max-width: 600px) { .lpost summary { grid-template-columns: 1fr; gap: 0; } .lpost-body { padding-left: 0; } }
+    @media (max-width: 900px) {
+      .page-hero { padding: 9rem 2rem 3rem; }
+      .posts { padding: 4rem 2rem 4rem; }
+      footer { padding: 1.5rem 2rem 3rem; }
+    }
+  </style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_tSPeLLgLuj4amoGMKtEX2k3u7K3A2PjhouWPisaxMv3P", {
+  api_host: "https://us.i.posthog.com",
+  person_profiles: "identified_only"
+});
+</script>
+</head>
+<body>
+
+<!-- POSTS -->
+<section class="posts">
+  <div class="inner">
+    <h1 class="page-title">Posts</h1>
+    <p class="page-lede">My LinkedIn posts, by month. Open a month, then click a post to read it.</p>
+    <details class="month-group" open id="december-2026"><summary class="month">December 2026 <span class="month-count">4 posts</span></summary>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">4 Dec</span><span class="lpost-hook">Underprice and you lose money. Overprice and you don’t make money. Here’s my guide to get the right pricing to ensure healthy margins while remaining competitive in the market.</span></summary>
+      <div class="lpost-body"><p>I’ve put together my guide for you to understand the variables behind the right pricing.</p><p>You’ll learn the fundamentals on:</p><ul><li>How to come up with the right pricing for your product</li><li>How to think about healthy margins</li><li>How to keep being competitive in the market</li></ul><p>You’ll walk away from the guide knowing exactly what pricing you should target while maintaining healthy margins and remaining competitive in the market. Enjoy!</p><p>Get the guide → <a href="https://herveky.com/pricingguide/" target="_blank" rel="noopener">https://herveky.com/pricingguide/</a></p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">3 Dec</span><span class="lpost-hook">A business owner wants to retire. But she is missing an exit strategy. I suggested approaching it this way:</span></summary>
+      <div class="lpost-body"><p>By aligning the business plan with the money she wants to earn every month when she retires.</p><p>So, I asked myself, what would a successful business plan look like for her?</p><p>After spending a few hours thinking about it, I came up with this.</p><p>A successful business plan should tell her 3 main things:</p><p>(1) how much she needs to sell to her customers,</p><p>(2) how she will go about it and</p><p>(3) how much it will cost her to attract customers to buy from her.</p><p>Then once we establish the business plan, we’ll then see 3 main things that will inform the exit strategy:</p><p>(1) How much she can sell the business for,</p><p>(2) who she can sell it to and</p><p>(3) How much money the business has left in the bank account after the revenue and the costs</p><p>And I kept reminding myself that the main priority for her is her retirement.</p><p>So how do I expect to help her?</p><p>By looking at her retirement plan and aligning the business plan with that.</p><p>Or said in plain English.</p><p>By looking at how much money she wants every month for her retirement.</p><p>Then planning what she needs to do with her business to make this kind of money.</p><p>--</p><p>Hi, I’m Hervé, I am looking for business owners to help them with their exit strategy, if that’s you, message me!</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">2 Dec</span><span class="lpost-hook">A business in the market is like a boat sailing on the ocean, with no plan, it will get lost.</span></summary>
+      <div class="lpost-body"><p>Imagine you are a sailor, you go out to sea from the port. That’s when everyone is there with you, your family and your friends to wish you good luck.</p><p>Well, in business it is the same. At the beginning of your adventure, everyone is here to support you and to give you advice.</p><p>But then you find yourself in the middle of the ocean and start to feel that you’re alone.</p><p>That’s when a compass and a map are useful. If you don’t have a compass and a map, in the middle of the ocean, you will be lost.</p><p>So a business plan is like both a compass and a map, it is a tool for you to arrive at your destination.</p><p>When putting together your plan, you are actively managing your future. And you can see what you need to do to arrive at your destination.</p><p>Otherwise you’re just being led by chance or if you were a sailor by the waves.</p><p>And, you built a business to decide what you want to do. Not to have the luck to tell you what to do.</p><p>So to bring your business where you want it to go, it might benefit from a business plan.</p><p>–</p><p>Hi, I’m Hervé, I am looking for business owners to help them understand their numbers to become profitable and fundable, if that’s you, message me!</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">1 Dec</span><span class="lpost-hook">A cycling fashion business founder wanted to sell her products for the first time without losing money. But I realised that she actually needed reassurance.</span></summary>
+      <div class="lpost-body"><p>She didn’t know what pricing she should apply for her pre-launch.</p><p>But I realised that first she just wanted to have a fresh perspective from someone who doesn’t know her and her business.</p><p>She wanted to understand if doing a pre-launch vs. a full launch was the right thing to do in her circumstances.</p><p>She needed reassurance. I didn’t tell her to do anything, though.</p><p>All I did was to ask her questions. Most of the time, she solved her doubts by herself.</p><p>So what’s my point in all of this?</p><p>My point is that you have most of the answers in you, you just need to believe in yourself.</p><p>Only then I helped her with her pricing strategy.</p><p>We calculated how many units she needed to sell to be at least break even on her pre-launch.</p><p>She couldn’t come up with this by herself as she didn’t live in spreadsheets as I do and I have done for the past 10 years.</p><p>And it’s ok. That’s why I’m here.</p><p>So if you need help with your pricing strategy, you can download my free pricing calculator here →</p><p><a href="https://lnkd.in/evU6x-tE" target="_blank" rel="noopener">https://lnkd.in/evU6x-tE</a></p><p>If you need a fresh perspective on your business numbers, you can message me.</p></div>
+    </details>
+    </details>
+    <details class="month-group" id="november-2026"><summary class="month">November 2026 <span class="month-count">13 posts</span></summary>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">30 Nov</span><span class="lpost-hook">Opening doors for Cambodian farmers to put their mangoes and cashew nuts on the world tables.</span></summary>
+      <div class="lpost-body"><p>This is the story of Mao Sothea. From a young girl farming rice, Sothea has become an entrepreneur making more than $3 million of revenue.</p><p>As a child growing up in the countryside, Sothea always wanted to solve problems.</p><p>When she became an adult, she saw the potential of Cambodian dried mangoes and cashew nuts.</p><p>But, for her, there were missing bridges linking the Cambodian farmers to the rest of the world.</p><p>So, she founded SheAgrocam to open the doors to farmers to export their dried mangoes and cashew nuts.</p><p>During her entrepreneurship journey, she has been through both professional and personal challenges.</p><p>From establishing trust with her clients to being present enough for her daughter.</p><p>For me, she is an example of strength, confidence and courage. “Business is not about making a deal, it’s about building trust”, she told me.</p><p>I hope you’ll learn a lot from Sothea as much as I did.</p><p>Link to the full podcast on YouTube here -&gt;</p><p><a href="https://lnkd.in/emWcbkCu" target="_blank" rel="noopener">https://lnkd.in/emWcbkCu</a></p><p>--</p><p>Hi, I’m Hervé, I work with entrepreneurs to help them understand their numbers to become profitable and fundable, if that’s you, message me!</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">27 Nov</span><span class="lpost-hook">“I worked for the public healthcare system and was brainwashed for 30 years that making money was evil.”</span></summary>
+      <div class="lpost-body"><p>A business owner told me this as she’s afraid to make money and be seen as greedy.</p><p>She currently sells her products to individuals but if she wants to make it a business rather than a hobby she needs to sell them to wholesale distributors too.</p><p>But I felt that she was not very comfortable doing this. So I wanted to understand and asked her: “What do you want?”</p><p>“A pension” she replied.</p><p>But to have a pension, she needs to make more money with her business than she currently does.</p><p>However it sounded to me like she still wasn’t convinced to sell her products to the wholesale distributors.</p><p>So I asked her if she had an issue with that or what was the issue with selling to distributors.</p><p>She told me it was a moral issue and started laughing.</p><p>“What kind of moral issue?” I asked.</p><p>“I worked for the public healthcare system and was brainwashed for 30 years that making money was evil.”</p><p>So I asked her if she knew Warren Buffett. She said, “who?” I said Warren Buffett.</p><p>“How do you spell that?” she asked again.</p><p>It seems that she didn’t know him.</p><p>So I told her that he was one of the wealthiest people on this planet and made his investors equally wealthy.</p><p>Through his investment company he is the largest owner of Coca-Cola, American Express, and Bank of America among others.</p><p>Contrary to what people might believe, for the investors who made money thanks to him, the majority of them don’t keep the money within the family to create dynasties.</p><p>Instead, they redistribute that money into causes they care about, giving to charity and philanthropic organisations.</p><p>So with this example I wanted to show her that making money doesn’t need to be a moral issue.</p><p>After my sermon, she nodded and said “Right”.</p><p>I thought I had convinced her that making money can be for a good reason.</p><p>But now in hindsight, I’m not sure that I was able to beat 30 years of brainwashing in 30 seconds.</p><p>I’ll keep trying though.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">26 Nov</span><span class="lpost-hook">When I did my own financial projections for my first business, I tried to show revenue going from £10,000 to £5 millions in 3 years. It didn’t work.</span></summary>
+      <div class="lpost-body"><p>Not because I believed it would work but because I thought investors wanted to see that.</p><p>But I realised what would happen in a meeting with an investor:</p><p>“How do you expect to grow by 500x in 3 years ?” the investor would ask.</p><p>“Well, you tell me” I’d scream inside my head, before coming up with a vague explanation that I didn’t even believe in myself, something like:</p><p>“Well, we expect the word-of-mouth to really take off and every person will bring 3 or 4 friends, so the referral loop leads to exponential growth”.</p><p>So I came back to prepare financial projections that I believed we could achieve, instead of trying to please investors.</p><p>We ended up raising money on the back of that.</p><p>So the lesson I learnt: to be fundable, we need to base ourselves on reality and avoid lying to ourselves!</p><p>–</p><p>Hi, I’m Hervé, I work with business owners to help you understand your numbers to become profitable and fundable, if that’s you, message me!</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">25 Nov</span><span class="lpost-hook">A pre-launch founder of an underwear business asked me how to make realistic financial projections without even having made a sale yet. I told her this:</span></summary>
+      <div class="lpost-body"><p>Launch an ad on instagram for 1 week and see how many people click on it.</p><p>For example, my partner’s mentee is a founder of a dating app. He launched an ad on Instagram for 1 week to see how many people would click on it.</p><p>You can do that even if you don’t have a product launched yet.</p><p>All you need to do is to design an ad that explains what your product does and then invite the viewers to learn more by going to your website.</p><p>Then you'll see how many people click on your ad and visit your website.</p><p>You can even get the cost for every person who come on your website.</p><p>You divide the amount of money you spent on the ads, for example £100, by the number of visits, which, let’s say, is 50.</p><p>Then, in that case, the cost is £2 per click.</p><p>That’s it. You don't even need to make a sale yet to come up with realistic numbers for your financial projections.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">24 Nov</span><span class="lpost-hook">How to know how much people will buy from you when you haven’t made any sales - so that you don’t understock or overstock - as an owner of a cycling clothes business</span></summary>
+      <div class="lpost-body"><p>Use the industry averages to come up with realistic projections of how many people will buy from you.</p><p>For example, with one founder I worked with, we wanted to plan how many people would convert from visiting her website to buying her cycling jersey.</p><p>We found out that, in her industry, the average percentage of visitors converting into buyers is between 3 and 5% for new brands.</p><p>So, we used a conservative 3% conversion rate in the first months.</p><p>But you don’t just want to be average, otherwise what makes you unique?</p><p>Therefore you can look to beat the industry average</p><p>Beating the industry average means that you are doing better than the average player in your industry.</p><p>But to make this realistic, you need to be able to explain the reason.</p><p>For example, a business owner selling underwear has a community of women who support each other after going through surgery, so whenever these people land on her website, they are high-intent clients.</p><p>They are not coming cold from an ad, they know the brand.</p><p>That makes the conversion rate realistically higher, closer to 10% rather than the 3-5% of the industry average.</p><p>So for you to order the right amount of stock, use industry averages to know how much people will buy from you.</p><p>Then, use your competitive advantage to beat the industry averages!</p><p>–</p><p>Hi, I’m Hervé, I am looking for business owners to help them understand their numbers to become profitable and fundable, if that’s you, message me!</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">23 Nov</span><span class="lpost-hook">A founder guessed the numbers in her financial projections. I shared with her 3 easy ways to make them realistic.</span></summary>
+      <div class="lpost-body"><p>“Honestly, I just came up with the number”, she replied to me after I asked her to explain a number in her financial projections.</p><p>She went on to tell me that she wasn’t confident.</p><p>She then asked me how to do realistic projections when you haven’t made any sales yet.</p><p>So, I shared with her 3 easy ways to make realistic projections that you too can use straight away:</p><p>1. Use industry average to start with and explain why you can beat them</p><p>2. Use your results from experiments, for example the conversion rate from a pre-launch ad</p><p>3. Use your own insights from conversations with your clients</p><p>On the other hand, avoid using numbers that you can’t explain, that have no logic or that you don’t believe in.</p><p>This has helped the founder stop guessing her numbers and I hope it’ll help you too.</p><p>–</p><p>Hi, I’m Hervé, I am looking for founders and business owners to help them understand their numbers to become profitable and fundable, if that’s you, message me!</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">20 Nov</span><span class="lpost-hook">A founder I worked with didn’t understand her numbers. Now, it’s her competitive advantage.</span></summary>
+      <div class="lpost-body"><p>She went from guessing her numbers to having a clear framework for her pricing strategy.</p><p>She now understands the margins she needs to make and knows which channels to target.</p><p>Ultimately, she feels more confident about launching her product, and speaking about her numbers in public and with investors.</p><p>So, understanding the numbers became her competitive advantage as she know how to turn her business into a profitable and fundable one.</p><p>If you need to understand your numbers to turn your business into a profit, message me directly.</p><p>The earlier you know how your business works to make a profit, the sooner you will be able to make it.</p><p>And once you make a profit, you attract more customers because you have the budget to do so.</p><p>The more customers you attract, the more investment you can attract, and so on.</p><p>Just like that founder, you can build your competitive advantage by understanding your numbers.</p><p>-</p><p>Hi, I’m Hervé, I work with founders and business owners to help them understand their numbers to become profitable and fundable.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">19 Nov</span><span class="lpost-hook">When I started my first business, I overlooked the numbers. It cost us 6 months of runway.</span></summary>
+      <div class="lpost-body"><p>I had financial projections, but I mainly used them for our pitch deck, not to make decisions for our business.</p><p>Instead, I was guessing which channels to target and what price would be good enough.</p><p>This cost us 6 months of runway.</p><p>It’s only when I met one of my mentors, a former founder, that I saw the power of numbers to make informed decisions.</p><p>Then I was able to run the business in an informed way and raise money on the back of it.</p><p>Unlike me, you’d be better off understanding your numbers earlier rather than later because this is an asset.</p><p>And, like any asset, it compounds.</p><p>When you understand your numbers, you can turn each of your business decisions into a more informed one over time.</p><p>But if you don’t understand your numbers, it becomes a debt, and it compounds in the wrong direction.</p><p>The more time you spend not understanding your numbers, the more uninformed decisions you will make.</p><p>The business will suffer, and so will you, and I don’t want you to suffer!</p><p>If you need help understanding your numbers to make your business profitable and fundable, message me.</p><p>–</p><p>Hi, I’m Hervé, I work with founders and business owners to help them understand their numbers to become profitable and fundable.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">18 Nov</span><span class="lpost-hook">An e-commerce business owner makes more money selling to individual customers but realised selling to retailers actually suits her better.</span></summary>
+      <div class="lpost-body"><p>She makes higher margins by selling directly to customers on her website than to retailers.</p><p>But the initial marketing investment is 3 times higher than the one to sell to retailers.</p><p>To make it work, she has to invest money first.</p><p>But she doesn’t have the resources yet.</p><p>She then understand that at her stage, it’d suit her better to sell to retailers rather than individual customers.</p><p>So, making more money is not always the decision that best suits your business, you need to take into consideration what resources it takes to make this money.</p><p>–</p><p>Hi, I’m Hervé, I work with founders and business owners to help them understand their numbers to become profitable and fundable.</p><p>Message me if you need to turn your business into a profitable and fundable one.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">17 Nov</span><span class="lpost-hook">Life or death of your business selling physical items lies on how you choose your margins.</span></summary>
+      <div class="lpost-body"><p>A founder selling fashion items had doubts about the margins she needed to make:</p><p>“Are my margins enough?”, she asked me. “It depends on your objectives”, I replied.</p><p>Let me explain my reasoning.</p><p>For example, if her objective is to increase the availability of her product through partner boutiques, she doesn’t necessarily need to optimise her margins.</p><p>She can sell at a lower price to be competitive, build a brand and then sell at a higher price once she has a stronger brand.</p><p>Let me show you with numbers.</p><p>Let’s look at how the margins for the boutiques work.</p><p>For instance, if a boutique sells her product for £100 and buys it for £50, then the boutique makes £50 on each unit.</p><p>Now imagine that her brand awareness and attractiveness have increased.</p><p>She can increase the pricing from £50 to £70, for example, because now she has leverage.</p><p>And the boutique profits will be reduced to £30.</p><p>But how can the boutique accept that?</p><p>Because now she has the argument that she can drive traffic to the boutique.</p><p>This means they need to spend less on marketing.</p><p>Or, to put it another way, she has the power to include an implied marketing cost in her pricing.</p><p>In a nutshell, at first, she makes lower margins to survive, chasing for bigger margins might kill her business when she has no leverage.</p><p>Only once she builds a brand, increasing her margin becomes relevant.</p><p>-</p><p>Hi, I’m Hervé, I work with founders and business owners to help them understand their numbers to become profitable and fundable.</p><p>Message me if you need to transform your business into a profitable and fundable one.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">16 Nov</span><span class="lpost-hook">How do you know if the price you're planning to charge will actually make your business profitable?</span></summary>
+      <div class="lpost-body"><p>Anna, a fashion brand founder selling physical items, asked me this question before launching her business.</p><p>She had some prices in mind, but she didn't know what those prices would mean for her profitability.</p><p>So we looked at her costs:</p><ul><li>Manufacturing costs</li></ul><ul><li>Customer acquisition costs</li></ul><ul><li>Selling costs</li></ul><p>and we compared these costs to the provisional prices she had in mind.</p><p>By doing this, we established the minimum price per unit at which she could sell her product without losing money.</p><p>But this was not enough.</p><p>We calculated how many units she needed to sell to be profitable after her business costs depending on her pricing.</p><p>It told us two things.</p><p>1. Selling at a higher price means fewer units need to be sold to be profitable.</p><p>But she might be less competitive compared to the market.</p><p>2. Selling at a lower price means that she needs to sell more units to be profitable.</p><p>But she might be more competitive in terms of pricing for her customers.</p><p>So, now she could see more clearly the consequences of each pricing for her business.</p><p>She knew the minimum price she needed to charge to avoid losing money on each product.</p><p>And more importantly, she knew how many units she needed to sell at each price to make her business profitable.</p><p>She doesn't need to guess her pricing anymore.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">5 Nov</span><span class="lpost-hook">Numbers told my client she needed to look for another buyer.</span></summary>
+      <div class="lpost-body"><p>Before she thought selling to public hospitals was enough.</p><p>Then we looked at the number-only version of her business that we built together, to see what actually needed to be true for her business to be profitable.</p><p>We saw it was not enough.</p><p>So, we looked for another channel and found private clinics, added that to the model and it started to add up to the profitability.</p><p>It does not seem like numbers can tell you what to do, but they do. They tell you exactly what to do to be profitable.</p><p>Founders, how do you use your numbers to help you make decisions for your business?</p><p>–</p><p>Hi, I’m Hervé, I work with founders to help them understand their numbers to become profitable.</p><p>Follow me if you’d like to read the stories of what we find out after looking at the numbers.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">4 Nov</span><span class="lpost-hook">If you are a founder selling physical items and you need to find the right pricing for your product (to not undersell, or price it too high), I've created a pricing calculator where you put in your price and you get the profit per unit.</span></summary>
+      <div class="lpost-body"><p>I did it for a founder I'm advising on her finances.</p><p>I've just made it available publicly.</p><p>It will help you make decisions about your pricing and see your margins.</p><p>You can get it here and play around:</p><p><a href="https://lnkd.in/evU6x-tE" target="_blank" rel="noopener">https://lnkd.in/evU6x-tE</a></p></div>
+    </details>
+    </details>
+    <details class="month-group" id="october-2026"><summary class="month">October 2026 <span class="month-count">13 posts</span></summary>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">28 Oct</span><span class="lpost-hook">What makes the difference between founders who raise and those who don’t, is the ability to tell a story with their numbers.</span></summary>
+      <div class="lpost-body"><p>Take this example, Founder A presents a series of numbers but doesn't have the story to back them. They don’t have the understanding behind the numbers.</p><p>Founder B presents their numbers and tells the story behind the numbers.</p><p>Where do you find yourself right now?</p><p>If you are like Founder A, your chances to find investment are low.</p><p>If you are in the same position as Founder B, you are more likely to get funded.</p><p>So, how to tell the story behind your numbers?</p><p>For example, if you say that you expect to make £2m of revenue in year 2.</p><p>Without a story it is unlikely that an investor will believe that you can make this amount of money.</p><p>Now if you say that you will make £200k of revenue in year 2 because you are targeting to attract 5,000 visitors on your website every month and expect the conversion rate to be 3%, while each of your customers spend on average £100, you have a story that backs your numbers.</p><p>Thanks to the story, you’ve connected your numbers together. This allows an investor to understand what it takes for you to get to your numbers.</p><p>So what is the reason for that?</p><p>Because as human beings we connect everything through stories. Stories are what link independent facts together into a coherent sequence of events. The opposite is random facts.</p><p>And an investor is a human being first and foremost, so the more you can connect with them through stories, the more they’ll be engaged with you.</p><p>What do you think?</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">27 Oct</span><span class="lpost-hook">One of the founders I‘m working with wasn’t confident about her numbers. Now she is excited to talk about them.</span></summary>
+      <div class="lpost-body"><p>She came to me because she wanted to launch her product and make sure she would make a profit or understand what it would take her to make a profit.</p><p>She had experience with numbers but never ran a business so she didn’t know how to think about business finance, how to think about her revenue growth and where to focus.</p><p>During our 1-to-1 sessions, she got a new understanding of the numbers, what is behind them.</p><p>And once we laid out the foundations of her financial projections, she was excited to fill it in with her numbers. She wanted to see when she’ll be profitable.</p><p>Before she thought numbers were just a set of figures. Now she sees the meaning behind them.</p><p>New founders, what are the reasons you are not confident with your numbers?</p><p>PS: If you are a new founder, not confident with your numbers, you can drop me a message where you can ask me anything about your numbers.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">26 Oct</span><span class="lpost-hook">Why your accountant won't be able to do your startup's financial storytelling</span></summary>
+      <div class="lpost-body"><p>I like to see your accountant as a priest.</p><p>They know the accounting and the HMRC rules, just like a priest knows the Bible and relies on it for the questions you have.</p><p>But financial storytelling do not obey the HMRC rules.</p><p>To work on your financial storytelling, you need the help of a finance advisor or a fractional Finance officer.</p><p>So if an accountant is like a priest, a finance advisor is like a blacksmith.</p><p>A blacksmith buys iron and steel before moulding them into a sword that people can buy for their use. So it’s the same for a finance advisor: they take your numbers and mould them so that you can sell your business to investors.</p><p>For example, when working with a founder, their deck was showing that their business was about to penetrate the UK market by 1% in the first year, and so on a few years later.</p><p>That seems great.</p><p>But it didn’t show anywhere how they were planning to do that.</p><p>Together, we broke down the way the business works and how they were going to attract these people.</p><p>Now, when they say that they’re targeting £100k in revenue in the first year, they are able to explain how they’re going to do that.</p><p>So, for all your questions relating to payslips, accounts, expenses and HMRC, ask your accountant.</p><p>For your questions on pricing, profits, financial forecasts, valuation and financial storytelling, ask your finance advisor.</p><p>Founders, what do you think?</p><p>You can you read the full article here →</p><p><a href="https://lnkd.in/e_YT6KzQ" target="_blank" rel="noopener">https://lnkd.in/e_YT6KzQ</a></p><p>—</p><p>Hi, I’m Hervé, writing about finance storytelling for founders. If you are looking to present your numbers in the best possible light, you can message me.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">21 Oct</span><span class="lpost-hook">You don't need to have all the answers before building your first financial model. Just like driving a car at night, you can see only as far as your headlights, but you can make the whole trip that way.</span></summary>
+      <div class="lpost-body"><p>As a pre-seed founder, working on your financial projections can be frustrating.</p><p>You have a vision for your business, but translating it into numbers is difficult.</p><p>You're unsure whether your assumptions are right.</p><p>You don't know how to forecast growth.</p><p>And you're struggling to make all the numbers tie together.</p><p>At the same time, you want to show investors how much money you need.</p><p>But here's the thing: your first financial model doesn't need to be perfect.</p><p>Putting your first set of numbers together is how you start understanding what</p><p>your business actually looks like financially.</p><p>You'll see which assumptions you need to test, where the gaps are, and what needs to change to make your business work.</p><p>And with each iteration, you'll become more confident explaining your numbers to investors.</p><p>You don't build a financial model because you have all the answers.</p><p>You build one to find them.</p><p>If you're struggling to get started, I've put together a free financial projections template to help you build your first model --&gt; Link in my profile</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">20 Oct</span><span class="lpost-hook">Your financial forecast says you'll capture 1% of the market. But can you explain how you're going to get there?</span></summary>
+      <div class="lpost-body"><p>Marie, a founder who has a fashion brand, was using market</p><p>penetration to forecast her revenue.</p><p>It's a useful way to estimate potential revenue.</p><p>But it doesn't tell you how you're going to generate those sales.</p><p>Instead, build your forecast around your customer acquisition funnel.</p><p>Where will customers find you?</p><p>How many will visit your website?</p><p>What percentage will buy?</p><p>How much will it cost to attract them?</p><p>Now you're not just forecasting revenue. You're understanding what it takes to generate it.</p><p>And when investors ask how you'll capture 1% of the market, you'll have an answer backed by numbers.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">19 Oct</span><span class="lpost-hook">“How much is my startup worth if I barely have any revenue?”</span></summary>
+      <div class="lpost-body"><p>A founder asked me as she was preparing to raise her first investment round.</p><p>At pre-seed, you often don't have enough financial history to calculate a valuation based on business performance.</p><p>So where do you start?</p><p>Think about how much equity you're willing to give away for the money you need.</p><p>For example:</p><p>£100k for 10% = £1 million valuation</p><p>£200k for 10% = £2 million valuation</p><p>£500k for 10% = £5 million valuation</p><p>Of course, investors still need to agree to your valuation.</p><p>And keeping as much equity as possible isn't always the best strategy.</p><p>Giving away 15% to fund your growth might be better than giving away 5% and running out of cash.</p><p>So before worrying about your valuation, ask yourself:</p><p>How much money do I need?</p><p>What will I achieve with it?</p><p>How much equity am I willing to give away?</p><p>Your financial projections help you answer the first two questions. The third is your decision as a founder.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">16 Oct</span><span class="lpost-hook">3 mistakes I keep seeing pre-seed founders make with their financial projections.</span></summary>
+      <div class="lpost-body"><p>A founder recently came to me because she couldn't stop tweaking her numbers.</p><p>She had a clear vision for her business, but struggled to translate it into financial projections.</p><p>When I opened her spreadsheet, I spotted 3 misconceptions that were holding her back:</p><p>1. Forecasting growth without linking it to her go-to-market strategy.</p><p>2. Building projections for investors instead of using them to understand how to run her business.</p><p>3. Trying to predict every number accurately instead of focusing on the order of magnitude.</p><p>We worked through these together.</p><p>Now she has a clearer picture of what needs to happen for her business to grow and how much capital she'll need to make it happen.</p><p>Your financial projections aren't there to predict the future. They're there to help you understand what it takes to build your business.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">15 Oct</span><span class="lpost-hook">A founder came to me with all his costs calculated. But when it came to explaining how much funding he needed, he was stuck.</span></summary>
+      <div class="lpost-body"><p>He was applying for a grant and needed a 5-year financial forecast.</p><p>He had calculated his margins, costs and expenses.</p><p>But he couldn't connect the numbers into a clear plan.</p><p>So we worked through 3 questions:</p><p>1. How much should he spend on marketing?</p><p>Based on his sales targets, not industry benchmarks.</p><p>2. How much inventory should he order?</p><p>Based on expected demand, not his manufacturer's recommendation.</p><p>3. How much funding did he actually need?</p><p>Based on the cash required to reach his milestones.</p><p>By the end of our workshop, he could explain how much funding he needed, where it would go and what it would help him achieve.</p><p>That's the difference between knowing your numbers and knowing what to do with them.</p><p>Your financial projections should help you run your business, not just secure funding.</p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">14 Oct</span><span class="lpost-hook">You can have a healthy gross margin and still lose money on every sale.</span></summary>
+      <div class="lpost-body"><p>A founder I'm advising had calculated her gross margin before ordering her first batch of products.</p><p>But she wasn't sure which costs to include to understand how much she'd actually make on each sale.</p><p>That's where two margins matter:</p><p>Gross margin: What's left after paying the direct costs of producing your product.</p><p>Contribution margin: What's left after also paying the variable costs of making a sale, like shipping, sales commissions and certain marketing costs.</p><p>Why does this matter?</p><p>Because a product with a 60% gross margin could still lose money once you account for the cost of acquiring customers.</p><p>And you want to know that before you start selling, not after.</p><p>If you're working out your numbers, I've created a free financial projection template to help you get started.</p><p>→</p><p><a href="https://lnkd.in/gdwa2Jx6" target="_blank" rel="noopener">https://lnkd.in/gdwa2Jx6</a></p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">13 Oct</span><span class="lpost-hook">A pre-seed founder came to me saying that he was focusing on finding out his unit economics to be able to speak with investors.</span></summary>
+      <div class="lpost-body"><p>But he didn't know on which one to focus.</p><p>As a pre-seed fashion brand startup, here are the 4 unit economics to focus on:</p><ul><li>The gross margin. This is how much money you get after paying the costs it took to manufacture your product.</li></ul><ul><li>Your customer acquisition cost (also known as CAC). This is how much you need to spend to get one paying customer.</li></ul><ul><li>Lifetime value (also known as LTV). This is how much money a customer brings you once you acquired it.</li></ul><ul><li>Contribution margin. This is how much money you get after paying the costs it took to manufacture your product and the overhead cost that varies with your sales.</li></ul><p>If you are working on your unit economics and are stuck, here’s a free financial projection template that you can use to find out about these metrics →</p><p><a href="https://lnkd.in/gdwa2Jx6" target="_blank" rel="noopener">https://lnkd.in/gdwa2Jx6</a></p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">12 Oct</span><span class="lpost-hook">A founder I worked with struggled to tell the story of her business in numbers.</span></summary>
+      <div class="lpost-body"><p>She had it clear in her head but found it hard to translate it into numbers.</p><p>So I helped her to simplify the thought process.</p><p>When telling the story with her numbers, her financial projections should show:</p><p>How much money comes into the business.</p><p>How much it costs to generate that money.</p><p>How much it costs to run the business.</p><p>And how much cash you have left.</p><p>That’s it.</p><p>Do you need help building your financial projections?</p><p>You can download my free financial projection template →</p><p><a href="https://lnkd.in/gdwa2Jx6" target="_blank" rel="noopener">https://lnkd.in/gdwa2Jx6</a></p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">9 Oct</span><span class="lpost-hook">A founder knew how much he needed to raise. But he couldn't explain what that money would generate.</span></summary>
+      <div class="lpost-body"><p>He needed funding to finish his product, hire his team and launch.</p><p>He'd worked out the costs. But what about the revenue?</p><p>When speaking to investors, it's not enough to show how you'll spend £500k.</p><p>You need to show how that £500k can turn into a business.</p><p>And you can start modelling this even without customers.</p><p>Pick one revenue stream and work backwards:</p><p>How will people discover your product?</p><p>How many will become paying customers?</p><p>How much will each customer spend?</p><p>How much will it cost to acquire them?</p><p>Put those assumptions together, and you'll start to understand your business economics.</p><p>If a customer generates £10 but costs £100 to acquire, that's something you need to know before raising money.</p><p>Your financial projections shouldn't only explain where the money goes. They should explain what it can generate.</p><p>Do you need help building yours?</p><p>You can download my free financial projection template →</p><p><a href="https://lnkd.in/gdwa2Jx6" target="_blank" rel="noopener">https://lnkd.in/gdwa2Jx6</a></p></div>
+    </details>
+    <details class="lpost fade-in">
+      <summary><span class="post-meta">8 Oct</span><span class="lpost-hook">4 things your projections should absolutely tell you as a D2C startup.</span></summary>
+      <div class="lpost-body"><p>A founder of a fashion brand recently came to me wanting to prepare his financial projections to raise money from investors.</p><p>But he didn’t know what an investor wanted to see from the financial projections.</p><p>Here are the 4 things your financial projections should tell you:</p><p>1. Your unit economics</p><p>2. Your breakeven point</p><p>3. Your burn rate</p><p>4. How much you need to raise</p><p>That's it.</p><p>If you are raising and preparing your financial projections, you can download my free financial projection template on</p><p><a href="https://lnkd.in/gdwa2Jx6" target="_blank" rel="noopener">https://lnkd.in/gdwa2Jx6</a></p></div>
+    </details>
+    </details>
+    <div class="sub-banner">
+      <p class="sub-banner-title">Subscribe to the letters</p>
+      <p class="sub-banner-text">I write about finance storytelling for founders, so you can present your numbers in the best possible light. New posts go straight to your inbox.</p>
+      <form class="sub-form" id="subscribe-form">
+        <input type="checkbox" name="botcheck" class="sub-botcheck" tabindex="-1" autocomplete="off">
+        <label for="sub-name">Your name</label>
+        <input type="text" id="sub-name" name="name" placeholder="Your name" required autocomplete="name">
+        <label for="sub-email">Your email address</label>
+        <input type="email" id="sub-email" name="email" placeholder="Your email address" required autocomplete="email">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="sub-message" id="subscribe-message" role="status" aria-live="polite"></p>
+    </div>
+    <script>
+      (function () {
+        var form = document.getElementById('subscribe-form');
+        var message = document.getElementById('subscribe-message');
+        var button = form.querySelector('button');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          button.disabled = true;
+          message.textContent = 'Sending...';
+          fetch('https://script.google.com/macros/s/AKfycbw4FWaNcHiizWtr-1SzT50YqXIR-KHWJ43pJ4DDvnBTj_A8GPKaDJeuxK9qP5xIh_MpKQ/exec', {
+            method: 'POST',
+            mode: 'no-cors',
+            body: new URLSearchParams(new FormData(form))
+          })
+          .then(function () {
+            message.textContent = 'Thank you, you are subscribed.';
+            form.reset();
+            button.disabled = false;
+          })
+          .catch(function () {
+            message.textContent = 'Something went wrong. Please try again.';
+            button.disabled = false;
+          });
+        });
+      })();
+    </script>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <p class="contact">
+      Got a question about the finance part of your startup? Email
+      <a href="mailto:herve@herveky.com">herve@herveky.com</a>
+      or find me on
+      <a href="https://www.linkedin.com/in/herve-ky" target="_blank" rel="noopener">LinkedIn</a>.
+    </p>
+    <p>&copy; 2026 Hervé Ky</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
