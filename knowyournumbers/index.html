@@ -338,7 +338,7 @@ posthog.init("phc_tSPeLLgLuj4amoGMKtEX2k3u7K3A2PjhouWPisaxMv3P", {
           <div class="delivered" id="delivered" hidden>
             <h2>It's on its way.</h2>
             <p id="delivered-copy">
-              I've sent the mini-course to your inbox — check your spam folder if it hasn't landed in a minute.
+              I've sent Day 1 to your inbox. The next 4 articles arrive one a day at 9am UK time. Check your spam folder if it hasn't landed in a minute.
             </p>
             <a class="open-link" id="open-link" href="#" target="_blank" rel="noopener" hidden>Open the mini-course</a>
           </div>
@@ -420,8 +420,8 @@ var CONFIG = {
 
   function reveal(email) {
     copy.textContent =
-      "I've sent the mini-course to " + email + " — check your spam folder " +
-      "if it hasn't landed in a minute.";
+      "I've sent Day 1 to " + email + ". The next 4 articles arrive one a " +
+      "day at 9am UK time. Check your spam folder if it hasn't landed in a minute.";
 
     if (CONFIG.guideUrl) {
       openLink.href = CONFIG.guideUrl;
