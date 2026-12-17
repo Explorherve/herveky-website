@@ -6,16 +6,6 @@ summary: Lesson #2: how to predict how much stock you need to order so that you 
 
 Dear reader,
 
-A founder was launching her first product, and she wanted to understand about the restock and future collections.
-
-This is a good question because it’s important to manage how your cash flows between your manufacturer and your customers so that you build a financially sustainable business. And building a financially sustainable business means that you generate enough money that you can keep growing your business.
-
-But why is it important to grow your business? Because the environment keeps evolving, and growing the business means that you have the means to thrive in a changing environment.
-
-Now, let’s come back to the first question about stocks. Luckily enough, I just worked with a founder to help her model how much stock she needs to order.
-
-So that’s what I’m going to explain in this letter so that you can apply it for your business as well.
-
 The first step to understand how much to order is for you to understand how much you are going to sell in the next few months.
 
 If you run out of stock or on the opposite side, have too much stock, in both cases, the result is the same: you are losing money. In the former, you are not fulfilling demands and in the latter your money is stuck in your inventory.
