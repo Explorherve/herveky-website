@@ -19,6 +19,9 @@ Lines written one under another (no blank line) stay on separate lines with no g
 More text with **bold**, *italic* and [a link](https://example.com).
 
 > A quote looks like this.
+
+1. A numbered list
+2. looks like this
 ```
 
 3. To add a picture, upload it to the `images/letters/` folder (e.g. `images/letters/caroline.jpg`), then put this on its own line in your post:

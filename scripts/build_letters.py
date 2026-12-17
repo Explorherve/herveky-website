@@ -11,7 +11,8 @@ Each post is posts/YYYY-MM-DD-slug.md, starting with a header:
 
 followed by the article. Supported: blank line = new paragraph, "## " and "### "
 headings, "> " quote, **bold**, *italic*, [text](url), and images on their own
-line: ![description](/images/letters/photo.jpg "optional caption").
+line: ![description](/images/letters/photo.jpg "optional caption"). Wrap an image in
+[...](url) to make it clickable. Lines starting "1. ", "2. " make a numbered list.
 Output: letters/index.html, letters/<slug>/index.html, sitemap.xml and feed.xml. No dependencies.
 """
 import datetime, email.utils, html, json, pathlib, re, shutil, sys
@@ -37,11 +38,20 @@ def render(body):
         block = block.strip()
         if not block:
             continue
+        linked = re.fullmatch(r'\[(!\[.*\))\]\(((?:https?://|/)\S+?)\)', block)
+        if linked:
+            block = linked.group(1)
         img = re.fullmatch(r'!\[(.*?)\]\(((?:https?://|/)\S+?)(?:\s+"(.*?)")?\)', block)
         if img:
             alt, src, caption = img.groups()
             cap = f"<figcaption>{inline(caption)}</figcaption>" if caption else ""
-            out.append(f'<figure><img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy">{cap}</figure>')
+            tag = f'<img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy">'
+            if linked:
+                tag = f'<a href="{html.escape(linked.group(2))}" target="_blank" rel="noopener">{tag}</a>'
+            out.append(f"<figure>{tag}{cap}</figure>")
+        elif all(re.match(r"\d+\. ", l.strip()) for l in block.splitlines()):
+            lis = "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l.strip()))}</li>" for l in block.splitlines())
+            out.append(f"<ol>{lis}</ol>")
         elif block.startswith("### "):
             out.append(f"<h3>{inline(block[4:])}</h3>")
         elif block.startswith("## "):
