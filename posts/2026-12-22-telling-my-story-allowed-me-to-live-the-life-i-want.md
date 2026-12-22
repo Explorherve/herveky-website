@@ -18,13 +18,13 @@ When I first told them that I would go to Cambodia, they were scared. My mother 
 
 I wanted to stop the move. She was right, after all. Why would I go to a country that is less developed than the one I was currently living in?
 
-But when I told Ilona and my life coach about it, they asked me what I really wanted. I said that I wanted to go to Cambodia and experience it, I didn’t see the danger they had experienced and that I had my reasons to go there.
+But when I told Ilona and my life coach about it, they asked me what I really wanted. I said that I wanted to go to Cambodia and experience it, that I didn’t see the danger they had experienced and that I had my reasons to go there.
 
 However, I didn’t want my parents to worry because of me.
 
 My life coach suggested that I speak with my parents and tell them my motivations rather than just the headline of living in a cheaper country.
 
-So I called them and told them that I wanted to participate in the Cambodian renaissance, bringing my knowledge of finance and startup to develop the local economy. I wanted to learn Khmer (the Cambodian language) so that I could connect more deeply culturally with my parents and grandmother, aunts and uncles. I wanted to understand the culture better to be able to pass it on to my future kids, and to learn about myself.
+So I called them and told them that I wanted to participate in the Cambodian renaissance, bringing my knowledge of finance and startups to develop the local economy. I wanted to learn Khmer (the Cambodian language) so that I could connect more deeply culturally with my parents and grandmother, aunts and uncles. I wanted to understand the culture better to be able to pass it on to my future kids, and to learn about myself.
 
 As I detailed my explanations, I sensed that their questions became more supportive than worried.
 
