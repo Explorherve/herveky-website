@@ -1,5 +1,5 @@
 ---
-title: Telling my honest story allowed me to live the life I want
+title: Telling my story allowed me to live the life I want
 date: 2026-12-22
 summary: A little story about me and how I ended up doing what I’m doing now.
 ---
